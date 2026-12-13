@@ -1,0 +1,1518 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.05in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,fancyhdr,xcolor}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage[colorlinks=true,allcolors=paperlink,linktoc=all]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Oriented trees in tournaments}\fancyhead[R]{\thepage}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{mainthm}{Sumner's conjecture}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Li}{\mathcal A}
+\newcommand{\Lo}{\mathcal D}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\setlength{\parindent}{1.25em}
+\title{Oriented trees in tournaments of twice the size minus two}
+\date{}\author{}
+\begin{document}\maketitle\vspace{-2em}
+\begin{abstract}
+We give a proposed inductive proof of Sumner's conjecture. At a vertex with incoming and outgoing edges, we retain an initial segment of a placement of its outgoing branches. If none of these choices works, the same set of tournament vertices permits a new attempt one step farther along a directed path. At a source centroid we show that two branches have to contain almost the entire tree. We then use the descent at the root of the larger branch to bound the number of tournament vertices of high outdegree. A count of arcs across the neighbourhood of a maximum outdegree vertex contradicts this bound.
+\end{abstract}
+
+\tableofcontents
+
+\bigskip\noindent\textit{Research draft for verification.}
+This is a paper argument. It has not been checked in full by a proof assistant.
+\clearpage
+\section{The assertion and the induction}
+A tournament has one directed edge between each pair of distinct vertices. An oriented tree is obtained by directing each edge of an undirected tree in one of its two possible directions. A copy is an injective map on vertices preserving every directed edge. We call the vertices of the tournament \emph{sites}.
+
+\begin{mainthm}
+For each integer~$n\ge2$, every tournament on~$2n-2$ sites contains every oriented tree on~$n$ vertices.
+\end{mainthm}
+
+The number of sites cannot be decreased. On~$2n-3$ sites in cyclic order, direct each site towards the next~$n-2$. No site can host the centre of an outward star of order~$n$. Kühn, Mycroft and Osthus proved the assertion for all sufficiently large orders~\cite{KMO}. Here the induction proceeds from order two without a finite enumeration.
+
+Suppose the assertion fails and choose the least such~$n$. Order two is immediate, so~$n\ge3$. Put~$N=n-1$ and fix an oriented tree~$T$ of order~$n$ missing from a tournament~$G$ of order~$2N$. We can reverse both orientations at any point. The \emph{smaller-order hypothesis} means that for~$2\le t<n$ we can place any oriented tree of order~$t$ on any~$2t-2$ sites. For a single vertex use one site. In particular we can place any forest of total order~$t<n$ on~$2t$ sites by giving each component twice its order.
+
+A \emph{centroid} is a vertex whose removal leaves no component of order greater than~$n/2$. Such a vertex exists. As long as a component of larger order exists, move to its neighbour of the current vertex. The component left behind has order less than~$n/2$, and any new component of order greater than~$n/2$ is strictly smaller than the old one.
+
+Call a vertex \emph{mixed} if it has both incoming and outgoing arcs, and \emph{pure} otherwise. Sections~\ref{sec:prefix}--\ref{marked} exclude a mixed centroid. At a pure centroid, taken to be a source, the first difficulty is that the maximum outdegree guarantees only~$N$ successors. We must place some of the tree on predecessors while keeping each branch root on a successor. Sections~\ref{sec:ninth} and~\ref{sec:thirds} show that the only obstruction would have two large branches. Section~\ref{sec:sink-cut} then forces both of their roots to be mixed. In Sections~\ref{sec:comp} and~\ref{sec:last} we return to the descent and compare the restrictions at the centroid and its neighbour.
+
+\section{Placing a prefix of the branches}\label{sec:prefix}
+A branch at a vertex $v$ is a component after removing $v$,
+rooted at its neighbour of $v$. We classify branches as incoming
+or outgoing by the arc at $v$. All children, descendants and
+childless vertices in a rooted tree refer to the underlying
+undirected tree with that root. A childless vertex other than
+the root is called negative if its arc points to its parent.
+
+For a rooted tree $B$ of order $b<n$, a \emph{quota} $p_B$
+is a nonnegative integer such that in any tournament on at least
+$n+b-2$ sites with at least $b+p_B$ marks there is a placement
+of $B$ with its root marked. The elementary quota
+$\max(0,b-2)$ works by using just the marks, by the
+smaller-order hypothesis or directly for $b=1$.
+Here is the one improvement we will need.
+\begin{lemma}[A marked sink]\label{sink}
+If $2\le b\le n/2$ and the root is a sink, a quota exists
+at most both $b-2$ and the number of negative childless vertices.
+\end{lemma}
+For now take Lemma~\ref{sink} as given. For every other rooted
+tree the elementary quota suffices in the descent.
+
+\paragraph{Lists.}
+For an ordered list $\mathcal C$ of branches of total order $s$ set
+\begin{equation*}
+ P(\mathcal C)=\max\left(\{0\}\cup
+  \left\{p_B-\sum_{F\ {\rm later\ than}\ B}|F|:
+                                      B\in\mathcal C\right\}\right).
+\end{equation*}
+On at least $n+s-2$ free sites with $s+P(\mathcal C)$ marks,
+the list can be placed disjointly with all roots marked.
+Indeed, even if all previous placements used only marked sites,
+the current tree $B$ still has $|B|+p_B$ marks and
+$n+|B|-2$ free sites. Also $2s$ sites suffice if placing all
+branches wholly on marked sites, by giving each twice its order.
+Throughout we use quotas no larger than the elementary ones.
+
+At any mixed vertex $v$ let $\Li,\Lo$ be incoming and outgoing
+lists with total orders $a,d$, respectively, $a+d=N$.
+Write $P_A=P(\Li)$, $P_D=P(\Lo)$. The orders within lists
+are arbitrary unless specified. Fix a tournament $\Gamma$ of
+order $2N$ that omits the tree $T$. Set
+\begin{equation*}
+ C=a-P_A\ge1,\qquad
+ U=\{x:\dd^-(x)\ge a+P_A\}
+   =\{x:\dd^+(x)\le2d+C-1\}.
+\end{equation*}
+
+\paragraph{Retaining a prefix.}
+Place $v$ at $x$ of outdegree $z$.
+Suppose a prefix of the outgoing list is placed, possibly
+omitting $j$ negative childless vertices from branches in the
+prefix, with all omitted leaves having their parents placed
+at sites of indegree at least $N$. Let $w$ count the
+predecessors of $x$ used by this placement, and let $t$ be
+$P$ of the remaining outgoing suffix. We could finish if
+\begin{equation}\label{finish}
+                  d-j+t\le z+w\le 2d+C-1 .
+\end{equation}
+Indeed if $B$ sites besides $x$ are occupied then $z-B+w$
+free successors remain for the $d-j-B$ vertices of the suffix,
+and $2N-1-z-w$ free predecessors remain for the incoming list.
+Both counts meet their marked-site requirements.
+Their sum is $2N-1-B$, at least twice the remaining order
+$a+d-j-B$ minus one, so one list can be placed entirely in
+its own neighbourhood. For the other, of order $s$, at least
+$n+s-2$ sites remain with its marks intact. Restore the $j$
+leaves last, since at each step at most $N-1$ sites besides
+the attachment parent are already occupied.
+In particular the empty prefix with $j=0$ shows that
+\begin{equation}\label{gap}
+                    \dd^+(x)\le d+P_D-1\quad(x\in U).
+\end{equation}
+
+\begin{lemma}[Two lists]\label{sweep}
+For $B_0$ the largest order of any branch at $v$,
+\begin{equation*}
+                         B_0+P_A+P_D>N+1 .
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The sets $U$ and $\{x:\dd^+(x)\ge d+P_D\}$ cover
+$\Gamma$ because $P_A+P_D\le N$ and the degree sum is
+$2N-1$. Hence one has size at least $2d$ or $2a$, respectively.
+By reversing all arcs of the tree and tournament, including in
+the definitions of the lists, suppose $|U|\ge 2d$.
+A quota remains valid for the reversed tree by reversing
+the tournament in the quota statement.
+
+By the smaller-order hypothesis place $v$ and the outgoing
+side on $U$, possible as $d+1<n$. For the successive
+prefixes use the notation of \eqref{finish} with $j=0$.
+Initially $z+w$ meets the upper bound. At the full list it
+meets the lower bound since it counts at least the $d$ sites
+in use besides $x$. At the first prefix meeting the lower
+bound, the upper bound must fail, so this prefix is nonempty.
+Its final branch raises $w$ by at most $B_0-1$, since its root
+is a successor. The previous value of $t$ was at most $P_D$
+because deleting a prefix cannot increase the list quota.
+Thus
+\begin{equation*}
+                  2d+C\le d+P_D-1+B_0-1 ,
+\end{equation*}
+which gives the result since $d+C=N-P_A$.
+\end{proof}
+
+\begin{lemma}[First branch]\label{first}
+Suppose $|U|\ge2d$ and put a largest outgoing branch $X$
+first in its list. Write $m=|X|$, $p=p_X$, $s=d-m$.
+Then
+\begin{equation*}
+        p\ge C+2s+2,\qquad \dd^+(x)\le m+p-1\le2m-3
+                            \quad\text{for every }x\in U.
+\end{equation*}
+Moreover, if $2m\le n$, the root of $X$ is mixed in $T$.
+\end{lemma}
+\begin{proof}
+Place $v$ and the outgoing side on $U$, first intact, and
+later with $j$ negative childless vertices of $X$ omitted.
+In the latter use we will know that sites in $U$ have indegree
+at least $N$ and the root of $X$ remains. Both placements use
+the smaller-order hypothesis. Consider only nonempty prefixes,
+so the omitted leaves all belong to the prefix.
+At the full list the lower bound of \eqref{finish} holds.
+If it first holds after the first branch, the preceding
+suffix quota is at most $m$, and the new branch increases
+$w$ by at most $s-1$. This would give $z+w\le d-j+m-1+s-1
+\le2d-2$ and finish. Thus the first branch already meets the
+lower bound and must violate the upper one. We obtain
+\begin{equation}\label{jump}
+                  2d+C\le z+w\le d+P_D-1+m-j-1 ,
+\end{equation}
+using \eqref{gap} and the root of $X$ on a successor.
+Hence $P_D\ge C+s+j+2>s$. Every term after $X$ in the
+list quota is at most $s$, so $P_D=p-s$ and
+\begin{equation}\label{p}
+                         p\ge C+2s+j+2 .
+\end{equation}
+
+First taking $j=0$ proves $m\ge2$ and gives the degree
+bound throughout $U$ by \eqref{gap}. If $2m\le n$ then
+$2m-3\le N-2$ and every site in $U$ has indegree at least $N$.
+If the root of $X$ is a sink, use the quota of Lemma~\ref{sink}
+for $X$ from the outset and take $j$ to be the number of all
+negative childless vertices in $X$. Its root has a child
+because $m\ge2$, so remains in place. Now $p\le j$ contradicts
+\eqref{p}. Thus the root has an outgoing edge and also its
+incoming edge from $v$.
+\end{proof}
+
+\section{Descending through mixed vertices}
+\begin{theorem}\label{centroid}
+Every centroid of~$T$ is pure.
+\end{theorem}
+
+
+\begin{theorem}\label{descent}
+At any mixed vertex $v$ with all outgoing branch orders at most
+$n/2$, and for any incoming list with quotas bounded by the
+elementary quotas, we must have $|U|<2d$.
+\end{theorem}
+\begin{proof}
+Suppose otherwise and choose such a vertex and list
+minimizing the outgoing total $d$. Use Lemma~\ref{first},
+with the marked-sink quota whenever appropriate for the first
+branch. Let $w$ be the root of $X$. It is mixed. At $w$ the
+branch containing $v$ has order $b=n-m\ge m$ and is incoming.
+Put it first on its side and use elementary quotas at $w$.
+Write $a'$ for the total of the other incoming orders and
+$d'$ for the outgoing total, so $a'+d'=m-1$ and $d'>0$.
+
+We claim that the new incoming list quota is exactly
+\begin{equation*}
+                          P'_A=b-2-a' .
+\end{equation*}
+The largest branch at $w$ has order $b$, and $P'_D\le d'$.
+If $P'_A\le a'$ then
+$b+P'_A+P'_D\le b+a'+d'=n-1=N$, contrary to
+Lemma~\ref{sweep}. Thus $P'_A>a'$, whereas every term
+following the first in its list quota is at most $a'$.
+The first term must therefore attain the maximum, as claimed.
+
+The new set $U'$ at $w$ consists of sites of indegree at least
+\begin{equation*}
+                  b+a'+P'_A=2b-2 ,
+\end{equation*}
+or equivalently outdegree at most $2N-1-(2b-2)=2m-1$.
+By Lemma~\ref{first} every site of $U$ has outdegree at most
+$2m-3$, so $U\subseteq U'$. But $1\le d'\le m-1<d$,
+all outgoing branch orders at $w$ are at most $m-1\le n/2$,
+and $|U'|\ge|U|\ge2d>2d'$. This contradicts minimality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{centroid}]
+At a mixed centroid use elementary quotas on both lists.
+As in the proof of Lemma~\ref{sweep}, the incoming and
+outgoing degree tests cover all $2N$ sites. One test holds
+at least $2d$ times or the other at least $2a$ times.
+The first possibility contradicts Theorem~\ref{descent}, and
+the second contradicts it after simultaneous reversal.
+\end{proof}
+
+\section{Proof of the marked-sink lemma}\label{marked}
+
+The arborescence argument is due to Dross and Havet~\cite[Theorem 12]{DH}. We give the construction since the positions of its first two vertices will also matter. The use of prefixes in Section~\ref{sec:prefix} builds on~\cite{R}.
+
+\begin{lemma}[Dross and Havet]\label{arb}
+A rooted tree of order $s$ with all edges directed away from
+the root and $l$ childless vertices embeds in any tournament
+on at least $s+l-1$ sites. The same holds with all arcs reversed.
+\end{lemma}
+\begin{proof}
+Order the sites to maximize the number of forward arcs. A site
+beats at least half the sites in every interval immediately
+following it, by moving the site past the interval.
+Assign the root to the first site. Scan in order. At an assigned
+site assign its remaining children to the earliest available
+successors later in the order, as many as possible. Continue
+the scan even if a child is left unassigned.
+
+If some tree vertex is missing at the end, an entire descendant
+tree including a childless vertex is missing. At least $l$
+sites are unused and at most $l-1$ childless vertices are assigned.
+Take the last unused position $i$. Among positions before $i$
+choose the last $j$ assigned to a vertex having a child missing
+or assigned after $i$. Such a vertex exists by following the
+path from the root to a missing vertex.
+All successors of site $j$ in $(j,i]$ were assigned by the
+time $j$ was processed, since $j$ still needed a child beyond
+this interval. Their parents are at or before $j$.
+Each vertex assigned in $(j,i]$ has its entire descendant tree
+assigned in that interval, by the choice of $j$ and the forward
+order of the tree edges. Therefore the specified successors of
+$j$ have disjoint descendant trees, each contributing a
+childless vertex in the interval. There are at least as many of
+these successors as unused sites in the interval.
+Now take the last unused position before $j$, if any, and repeat
+the argument. The disjoint intervals cover all unused sites,
+contradicting the two counts. Reversal proves the other case.
+\end{proof}
+
+For a rooted tree $B$ with root $v$ let $O$ and $I$ be the
+vertices reachable from $v$ and those reaching $v$, respectively,
+including $v$ in both sets. Count childless vertices in these
+two rooted subtrees by $L_+,L_-$, using one for a singleton.
+Write $c$ for the number of vertices outside both sets.
+
+\begin{lemma}\label{reach}
+For every $B$ of order $b$ with $2b\le n$,
+\begin{equation*}
+                  p_B=\max(0,L_++L_--c-2)
+\end{equation*}
+is a quota and is no larger than $\max(0,b-2-2c)$.
+\end{lemma}
+
+\begin{proof}
+The singleton is immediate. For $b\ge2$ the root is counted
+in at most one of $L_+,L_-$, so $L_++L_-\le b-c$, proving
+the numerical estimate.
+
+Proceed by induction on $b$. In a tournament on at least
+$n+b-2$ sites, mark at least $b+p_B$ sites. Each component
+omitted by $O$ or by $I$ is a proper descendant subtree with
+its inductive quota. Let $e_+$ be the largest quota among
+components omitted by $O$, and $e_-$ the largest among
+components omitted by $I$, using zero for empty lists.
+A placement of $O$ on marked sites of indegree at least
+$b-1+e_+$ extends to $B$. Indeed each omitted component sends
+its attachment arc into $O$. For a component of order $f$ at most
+$b-f-1$ sites besides its attachment parent are occupied.
+At least $f+e_+$ predecessors of that parent are free, and
+at least $n+f-2$ sites are free overall. Use the predecessors
+as new marks to place the component. Likewise $I$ on marked
+sites of outdegree at least $b-1+e_-$ suffices.
+
+If $e_++e_-\le n-b$, the two degree conditions cover the
+marks by the degree sum. The target class sizes in
+Lemma~\ref{arb} for $O$ and $I$ are $|O|+L_+-1$ and
+$|I|+L_--1$. They sum to at most $b+p_B+1$ since
+$|O|+|I|=b-c+1$. Thus one of the two placements is possible.
+
+\paragraph{Overlapping omitted components.}
+Now $e_++e_->n-b\ge b$. The two witnessing components have
+positive quotas and intersect since each quota is at most
+the order. They lie under the same first child $u$ of $v$.
+After reversing all arcs if necessary suppose $v\to u$.
+The component omitted from $I$ is the entire tree $X$ at $u$,
+and the one omitted from $O$ is a proper subtree $Y$ of $X$
+at a vertex $w$. Write $x=|X|$, $y=|Y|$, so
+$p_X=e_-$ and $p_Y=e_+$. The path from $u$ to $w$
+goes outward up to a final inward arc. If $w$ were not a child
+of $u$, all of $Y$ would miss both reaches at $u$ in $X$,
+giving $p_X\le x-2-2y$ by positivity, a contradiction to
+$p_X+p_Y>b$. Thus $w\to u$ is an edge.
+The same reasoning places at $u$ every component omitted by $O$
+of quota greater than $n-b-p_X$. Each must intersect $X$.
+
+Put $z=b-x$ and $i=z-|O\setminus X|$. At $u$ let $a,d$
+count the total orders within $X$ on incoming and outgoing
+arcs respectively, so $a+d=x-1$ and $p_Y\le a$.
+First suppose
+\begin{equation}\label{swap}
+                  a+p_Y\le n-b+x-1+i-p_X .
+\end{equation}
+Partition the marks according to
+\begin{equation*}
+               \dd^-\ge n-1-p_X\qquad\text{or}\qquad
+               \dd^+\ge b-1+p_X ,
+\end{equation*}
+breaking ties arbitrarily. As before either $I$ fits in the
+second class and extends, or $O$ fits in the first.
+In the latter placement all components attaching away from $u$
+can be restored as above. If the site of $u$ has indegree at
+least $b-1+p_Y$ this works at $u$ too.
+
+Otherwise that site has outdegree at least $n-1-p_Y$.
+Keep only the placements of $u$ and of $O\setminus X$.
+At $u$ there remain at least
+\begin{equation*}
+ \begin{aligned}
+ n-1-p_X-(z-i)&\ge a+p_Y\quad\text{free predecessors},\\
+ n-1-p_Y-(z-i)&\ge 2d\quad\text{free successors},
+ \end{aligned}
+\end{equation*}
+by \eqref{swap} and $n-b\ge d$, $x-1-p_Y\ge d$.
+Place the outgoing children with their full subtrees on
+the free successors by the smaller-order hypothesis.
+The incoming children in $X$ root components omitted by $O$,
+each of quota at most $p_Y$. Use the free predecessors as
+marks and the list argument of Section~\ref{sec:prefix} to place these
+subtrees. The free host order is sufficient since at least
+$a$ vertices remain to be placed. Complete the components
+outside $X$ at their original attachment parents.
+
+\paragraph{Many negative leaves.}
+If \eqref{swap} fails,
+\begin{equation}\label{hard}
+                    a+p_X+p_Y\ge n-b+x+i .
+\end{equation}
+Write $J$ for the number of negative childless vertices in $X$
+and $K$ for their number in $Y$. We claim
+\begin{equation*}
+                      p_X+p_Y\le x-a+2J-2 .
+\end{equation*}
+For $F=X,Y$ use $L_F^\pm,c_F$ for the counts in its quota
+and let $t_F$ count terminals of its inward reach which have
+children in $F$. Then
+\begin{equation*}
+         L_X^-\le J+t_X,\qquad L_Y^-\le K+t_Y,\qquad
+         L_X^+\le x-a .
+\end{equation*}
+Indeed $u$ has an incoming child. If $w$ is counted in
+$L_Y^-$ it has a child since $p_Y>0$, so counts in $t_Y$.
+
+Every nonroot terminal counted in $t_Y$ has a child outside
+both reaches in $Y$, so $c_Y\ge t_Y-1$.
+For each terminal counted in $t_X$ choose a child outside both
+reaches in $X$. The nonroot terminals of the outward reach at
+$w$ are also outside both reaches at $u$. At most one of them
+could have been chosen, since its parent would both reach $u$
+and lie in the outward reach of $w$, forcing that parent to be
+$w$ itself. Thus $c_X\ge t_X+L_Y^+-1$, also true when the
+outward reach at $w$ is a singleton.
+Adding the two positive quota formulas gives the claim by
+$K\le J$. With \eqref{hard} we have $2J\ge n-b+i+2$.
+
+Reclassify the marks according to
+\begin{equation*}
+          \dd^-\ge b-1+i \qquad\text{or}\qquad
+          \dd^+\ge b-1+p_X.
+\end{equation*}
+These conditions cover the marks since $i+p_X\le b\le n-b$.
+In the second class, $2i+1$ sites suffice to place $I$
+and extend as before. Indeed $I$ misses $X$ and meets
+$O$ only at $v$, so $|I|\le i+1$.
+For the first class take the tree on $X\cup O$ without
+the $J$ negative childless vertices of $X$. This tree has
+order $b-i-J$ and still contains $v,u,w$ since $p_Y>0$.
+Plant it by the smaller-order hypothesis on $2(b-i-J)-2$
+sites of this class. Each missing component outside $X\cup O$
+of order $f$ sends its attachment arc into $O\setminus X$.
+At least $f+i$ free predecessors of the parent remain,
+sufficient since $f\le i$. Use the inductive quotas, then
+restore the $J$ leaves by indegree.
+The required number of marks guaranteeing one option is at most
+\begin{equation*}
+             2(b-i-J)-2+(2i+1)-1=2b-2J-2\le b .
+\end{equation*}
+This concludes the induction.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{sink}]
+For a sink root of a nonsingleton, $L_+=1$. Each terminal
+of the inward reach which has children has a distinct child
+outside both reaches. Every other terminal is a negative
+childless vertex. Thus $L_-\le c+j$ if there are $j$ such
+vertices. The quota of Lemma~\ref{reach} is at most $j$ and
+also at most $b-2$.
+\end{proof}
+
+\section{The largest branch at a pure centroid}\label{sec:ninth}
+\begin{theorem}\label{nmain}
+Fix $n\ge3$, write $N=n-1$, and assume Sumner's conjecture at every
+order from $2$ to $n-1$. Suppose an oriented $n$-vertex tree $T$ has a
+vertex $o$ with all incident arcs pointing in the same direction
+relative to $o$. Let $M$ be the largest component order of $T-o$.
+If $9M\le4N$, then $T$ embeds in every tournament of order $2N$.
+\end{theorem}
+
+Thus in a counterexample of smallest order, every source and every
+sink has a branch of order strictly larger than $4(n-1)/9$.
+We study how many vertices of two branches can be placed outside
+the neighborhood required for their roots. The method sometimes
+moves the image of the source. It then uses edges from the old
+neighborhood to place leaves outside the new neighborhood.
+
+\subsection{Choosing the two branches}
+Call the components at $o$ branches, rooted at their neighbors of
+$o$. By reversal take all arcs at $o$ outgoing. In the tournament $G$
+choose a site $x$ of maximum outdegree $z=N+u$, where $u\ge0$.
+Write $H$ for its successors and $R$ for its predecessors. We place
+$o$ at $x$. The branch roots must lie in $H$. Put $r=|R|=N-1-u$,
+a lower bound for every indegree in $G$. Write $\dd^\pm_D(y)$ for
+the outdegree or indegree of $y$ toward the set $D$. Degrees with
+no subscript are in $G$.
+
+\paragraph{Two embedding tools.}
+By hypothesis any forest of total order $s<n$ embeds on any $2s$
+sites, giving each component twice its order. If at least $s+d$
+of the available sites lie in $R$, where $0\le d\le s$, we can
+ensure at least $d$ images in $R$ by including at least $s+d$ such
+sites among the $2s$.
+
+For a rooted oriented tree $B$ of order $b$, let $O,I$ consist of
+the vertices reachable from the root $v$ and those reaching it,
+both including $v$. Put $c=b-|O\cup I|$, and let $L_+,L_-$ count
+the childless vertices in $O,I$ respectively, counting one for a
+singleton. Use the quota
+\begin{equation*}
+              p_B=\max(0,L_++L_- -c-2)\le\max(0,b-2).
+\end{equation*}
+By Lemma~\ref{reach}, for $2b\le n'\le n$, in any tournament of order
+at least $n'+b-2$ with at least $b+p_B$ marked sites, we can
+embed $B$ with root on a mark. Its induction assumption holds
+for each $n'$ since it holds for $n$.
+
+\paragraph{How many sites to save.}
+Index the branches by nonincreasing quota $p_i$ and write $b_i$
+for their orders. There are at least three branches. Put
+\begin{equation*}
+ q=N-b_1-b_2\ge M/4,\qquad
+ p=\min\{p_2,\max(p_3,p_1-q)\}.
+\end{equation*}
+Suppose we have placed some subset of $B_1,B_2$, with roots in
+$H$, using $w$ sites of $R$. We claim that
+\begin{equation}\label{nfinish}
+                          u+w\ge p
+\end{equation}
+suffices to finish, subject only to the following convention.
+When $p_1-q>p_2$, we use this test only if $B_2$ has not yet
+been placed or $B_1$ has already been placed.
+
+Indeed, for remaining total order $s$ there are $n+s-2$ free sites,
+of which at least $s+u+w$ lie in $H$. Mark these latter sites.
+If both $B_1,B_2$ remain, start with $B_1$. The total order
+$N-b_1$ of all other branches covers $p_1$. If just one of the two
+remains, place it next. Its quota is at most $q+p$ by the convention.
+Now every remaining quota is at most $p$, so use the marked
+embedding tool with $n'=n$ in any order. This completion also works
+with a different image of $o$ of score $N+v$ with $v\ge0$, replacing
+$u$ by $v$ and using the new sets $H,R$.
+
+Assume henceforth $u<p$ and put $t=p-u$. Thus $p+2\le b_i$ for
+$i=1,2$ and $M\ge3$. If $p=p_3$ then $q\ge p+2$. Otherwise
+$p_1\ge p+q$, so $p\le3M-N-2$. It follows that
+\begin{equation}\label{basic}
+      3p+6\le N,\qquad
+      N<\max(b_1,b_2)+2p+2\ \Longrightarrow\ p_1\ge p+q .
+\end{equation}
+
+\subsection{Getting help from the predecessors of the source image}
+
+The next lemma uses only~$9b\le4N$, $3p+6\le N$, $0\le u<p$ and~$P\ge p$ on the parameters of the chosen branch and target. Consider either chosen branch $B$ of order $b$ and quota $P\ge p$.
+Write $a,f$ for the total orders of the child subtrees at its root
+whose first arcs point inward and outward, respectively. Call these
+the two groups. Put
+\begin{equation*}
+   s=\min(a,f),\quad D=\max(a,f),\quad C=N-2b,\quad
+   \Delta=u-C.
+\end{equation*}
+Thus $a+f=b-1\ge P+1$, $r-1=2(b-1)-\Delta$, $4C\ge b$,
+$3C\ge p+2$ and $r\ge b-1+t$.
+
+A terminal in $O$ or $I$ is \emph{genuine} if it is childless
+in $B$. Every nongenuine nonroot terminal in either tree has a
+child outside $O\cup I$, distinct for distinct terminals. Thus
+if $a>0$, the number $A$ of genuine terminals in $I$ satisfies
+$A\ge L_- -c=P+2-L_+\ge P+1-f$. If $f>0$, the corresponding
+count in $O$ is at least $P+1-a$. Also $c\le b-P-1$, by the quota
+formula and $L_++L_-\le b+1$.
+
+\begin{lemma}\label{single}
+We can place $B$ with root in $H$ using at least $\min(t,D)$ sites
+of $R$, with one possible exception. When $2f<\Delta$ we may have
+to move the source to a site of score $N+v$ with $0\le v\le u$.
+In that event we can place the branch with its root a successor
+of the new site and at least $p-v$ images among its predecessors.
+\end{lemma}
+
+\paragraph{Balanced groups.}
+Suppose $s\ge t$ and $2s\ge\Delta$.
+Some site of $H$ has outdegree at least $r-1$ since
+$N(2N-1)-(r+1)z\ge z(r-1)$. Its indegree excluding $x$ is at
+least $r-1$ as well. These bounds cover $2D$, so place the root
+there and use the forest tool on the two neighborhoods.
+Since $r\ge a+f+t$, we can save $t$ sites in $R$. Indeed if
+neither neighborhood contains its corresponding group order plus
+$t$ sites of $R$, both contain at least their group order and
+the two surpluses sum to at least $t$.
+
+\paragraph{An inward group too large for the degree bound.}
+Suppose $2f<\Delta$. Then $a>0$ and $f\le C<u$, using
+$u<p\le3C-2$. With $A$ as above for $I$, we have $A\ge p+1-f>t$.
+If at least $2(b-A)$ sites in $H$ have $t$ predecessors in $R$,
+place $B$ minus these $A$ genuine terminals on them, restore $t$
+terminals greedily in $R$ and restore the others using all free
+sites. Indeed every indegree is at least $r\ge b$.
+
+Otherwise let $U\subseteq H$ consist of the sites having fewer
+than $t$ predecessors in $R$. Write $\ell=|U|>N+u-2(b-A)$.
+Each beats at least $N-p$ sites of $R$, so has at most $u+p$
+wins within $U$. Pick $x'$ maximizing wins within $U$, with
+global outdegree $N+v$ and predecessor and successor sets $R',H'$.
+Then
+\begin{equation*}
+      u\ge v\ge(\ell-1)/2-p
+       \ge(C+u-2f+2)/2\ge C .
+\end{equation*}
+Thus $t'=p-v\le A$. Further, $d=|U\cap R'|$ satisfies
+\begin{equation*}
+    d\ge\ell-1-u-p\ge N-p-2(b-A)\ge t+t'.
+\end{equation*}
+Indeed the last difference is at least $C-p-2f+2+u+v$,
+positive by $u-2f>C$, $v\ge C$ and $p\le3C-2$.
+
+At most $t+t'$ sites in $R$ have fewer than $t'$ predecessors
+in $R'$. Each such site beats at least $d-t'+1$ members of
+$U\cap R'$, each of which has at most $t-1$ predecessors in $R$.
+Hence the count is at most $d(t-1)/(d-t'+1)\le t+t'$.
+Since $x'$ beats at least $N-p$ members of $R$, we obtain
+$2(b-A)$ sites in $H'$ having at least $t'$ predecessors in $R'$.
+Use these for the stripped tree and finish as above with $x'$ in
+place of $x$.
+
+\paragraph{The remaining inward majority case.}
+Suppose $a\ge f$, $2f\ge\Delta$ and $f<t$.
+Put $d=\min(t,a)$. If some $y\in H$ has $\dd^+(y)\ge2f$ and
+$e=\dd_R^-(y)\ge a+d-f$, use it for the root. Its free indegree
+is at least $r-1\ge2a$. We save $d$ sites of $R$ by the forest
+tool, taking at least $\min(d,e-a)$ from the incoming group.
+Any deficit is at most $f$ and can be supplied by the other group
+since $r\ge a+f+d$.
+
+Failing that, every $y\in H$ with $\dd^+(y)\ge2f$ has
+\begin{equation*}
+  \dd_R^+(y)\ge r-a-d+f+1\ge2f+\sigma,\qquad
+  \sigma=N-b-p+1.
+\end{equation*}
+Remove the outward group and the $A$ genuine terminals in $I$,
+leaving $m=b-f-A\le b-p-1$ vertices. Set
+$T=t-f$ if $t-f\le\sigma$, and $T=t$ otherwise.
+We seek $2m$ sites of $H$ with $\dd_R^-\ge T$ and $\dd^+\ge2f$.
+A site failing the first test has outdegree in $H$ at most $2u+T$
+since it beats at least $r-T+1$ sites in $R$. A site failing the
+second has outdegree there at most $2f-1$. Averaging within the
+excluded set therefore gives at least
+\begin{equation*}
+            \min\{N-3u-2T-1,\ N+u-4f+1\}
+\end{equation*}
+suitable sites. The first term exceeds or equals $2(b-p-1)$.
+For $t-f\le\sigma$ this follows from $2f\ge\Delta$. In the alternative
+case $t-f>\sigma$ gives $f+u<2p-N+b-1\le C$.
+
+If the second term is too small then $4f>C+u+2p+3$.
+This rules out $t-f>\sigma$ since $4(2p-N+b-1)\le C+2p+3$
+by \eqref{basic} and $9b\le4N$. Also $f<p-u$ now gives
+$3u<2f-C-3$, hence $5u\le C+2f-1$ by $2f\le b-1<4C$.
+The number of sites violating $\dd^+\ge2f$ globally is at most
+$N(2u+1)/(N+u-2f+1)\le4u+2$, by summing all outdegree deficits
+from $z$. Even subtracting $4u+2$ from the first term leaves
+at least $2(b-p-1)$, as desired.
+
+Plant the remaining tree on these sites. For $t-f\le\sigma$, restore
+$t-f$ terminals first in $R$, then the outward group in $R$
+using $\sigma\ge t-f$. For $t-f>\sigma$, place the outward group in
+$R$ first, then $t-f$ terminals there. In both cases
+$A\ge p+1-f$ suffices. Restore the other terminals by the
+global indegree bound.
+
+\paragraph{Outward majority.}
+Let $f>a$. If some $y\in H$ has $\dd_R^+(y)\ge f+\min(f,t)$
+and $\dd^+(y)\ge2f$, use it for the root and place the groups
+directly. The free indegree covers $2a$ since
+$r-1\ge b-1$ by \eqref{basic} and $9b\le4N$.
+
+Otherwise call a site in $H$ good if $\dd_R^+\ge t$ and
+$\dd^+\ge b-1$. Let $g$ be their number and $E$ count arcs
+from $H$ to $R$. Then
+\begin{equation*}
+        r(r+1)\le2E\le2zt+2gb+(b-t)^2 .
+\end{equation*}
+The first inequality follows by the minimum indegree in $R$,
+with no arcs from $x$ to $R$. For the second, allow $t$ wins
+against $R$ per site of $H$, plus $b$ more for each good site.
+Each site exceeding its allowance has global outdegree at most
+$b-2$ if nongood, or at most $2f-1$ if good by the failed
+direct placement. For $\ell$ such sites the excess thus totals
+at most $\ell(b-2-t)-\ell(\ell-1)/2\le (b-t)^2/2$.
+
+We obtain $g\ge e=\min(b,2(b-p))$. Indeed let
+$F=r(r+1)-2zt-2(e-1)b-(b-t)^2$. By expansion
+\begin{align*}
+16F={}&(4N-9b)(4N+9b-8p-4)+b^2-4b+16u\\
+ &+\begin{cases}
+ 8(b-2p)(4b-p)+32t(b-2p+t)&(2p\le b),\\
+ 8(b-p)(2p-b)+8(2u-b)^2 &(2p>b).
+ \end{cases}
+\end{align*}
+This is positive since $t\ge1$ and $2p>b$ implies $b\ge5$.
+
+Delete the $A$ genuine terminals of $O$ to obtain an outward
+arborescence $O'$ of order $m\le b-a-A\le b-p-1$ with at most
+$L_+$ terminals. By Lemma~\ref{arb}, $m+L_+-1\le |O|+c-1\le b$ sites suffice
+for $O'$ (a singleton is immediate). The induction hypothesis
+also gives $2m$ as a bound. Thus place $O'$ on good sites.
+Its root has at least $r-m\ge2a$ free predecessors, and at
+least $r-2f+1\ge a+t-A$ in $R$ since $2f$ successors there
+would have allowed direct placement. Place the incoming group
+using at least $\max(0,t-A)$ sites of $R$, possible by
+$A\ge p+1-a$. Restore genuine terminals in $R$ until $t$ sites
+have been used there, then restore the others using all free
+sites. Their parents have outdegree at least $b-1$ and lose to
+$x$. Each still missing component of order $j$ sends an arc to
+its parent in $O$ and has $j\le c\le b-p-1$. That parent has
+at least $r-b+j\ge2j$ free predecessors, so finish by induction.
+This proves Lemma~\ref{single}.\hfill$\square$
+
+\subsection{Using both branches}
+
+\begin{proof}[Proof of Theorem~\ref{nmain}]
+Write $D_i,s_i$ for the parameters of $B_i$. If $D_1\ge t$ then
+Lemma~\ref{single} and \eqref{nfinish} suffice, including when we
+move the source. Hence $D_1<t$, which implies $2t\ge b_1+1$.
+If $D_2\ge t$ and $p_1-q\le p_2$, take $B_2$ instead and finish.
+In all remaining cases neither branch will require moving the source.
+Indeed $D_i<t$ gives $f_i\ge b_i-t$ and
+$2f_i\ge 2b_i+u-N$. If $D_2\ge t$ remains to consider then
+$p_1\ge p+q$ and
+\begin{equation*}
+    2u\le 2p-b_1-1\le M-2q-5,\qquad u\le M/4\le N-2M.
+\end{equation*}
+
+\paragraph{When $N\ge\max(b_1,b_2)+2p+2$.}
+If $D_2\ge t$ take $i=2$. Otherwise choose $i$ minimizing
+$s_i$ in the pair. Write $j$ for the other index. Now $D_j<t$.
+Apply Lemma~\ref{single} to $B_i$, using $w\ge\min(t,D_i)$
+sites of $R$. Put $L=2N-1-b_i$ and $h=N+u-b_i+w$, the remaining
+total and the remaining size of $H$. Some free site in $H$ has
+outdegree in the free tournament at least
+\begin{equation}\label{average}
+           L-z-1-\max(0,L-2h).
+\end{equation}
+Indeed the sum of such outdegrees over the $h$ sites is at least
+\begin{equation*}
+   L(L-1)/2-(L-h)z=h(L-z-1)+(2h-L)(2z-L+1)/2
+\end{equation*}
+and $0\le2z-L+1\le2h$ since $2N\ge3b_i+2$.
+Every free indegree is at least $L-z-1$ as well.
+Now $L-z-1=N-b_i-u-2\ge2t$ and if $L>2h$ then $2w<b_i-1$,
+so $w\ge t$ and \eqref{average} becomes
+$N-2b_i+u-1+2w\ge2t$.
+
+Place the root of $B_j$ at this site. Both groups fit their
+neighborhoods since $D_j<t$. Put $\delta=\max(0,t-w)$.
+If $\delta>0$ then $D_i<t$ and
+$w+s_j\ge D_i+s_i=b_i-1\ge p+1$, so $\delta\le s_j$.
+Also $r-w\ge b_j-1+2\delta$ by the assumption of this case.
+Hence one neighborhood contains at least its group order plus
+$\delta$ free sites of $R$. Use the forest tool to place both
+groups, taking at least $\delta$ sites of $R$. Finish by
+\eqref{nfinish}.
+
+\paragraph{When $N<\max(b_1,b_2)+2p+2$.}
+Here $p_1\ge p+q$ by \eqref{basic}. Put $b=b_1$, $k=b_2$,
+$m=b-p_1-1$. Place $B_2$ by Lemma~\ref{single} and let
+$w\ge\min(D_2,t)$ count its images in $R$. Put
+\begin{equation*}
+     L=2N-1-k,\quad h=N+u-k+w,\quad v=h+M-b,\quad
+     d_0=L-z-1.
+\end{equation*}
+We will use
+\begin{gather}
+    q\le w,\quad 4u\le M,\quad d_0\ge M+m,\quad
+    h\ge2m+b, \label{bounds}\\
+    2v\ge L+2u,\qquad 4(2m+M-b)\le3M-8q-4 .\label{bounds2}
+\end{gather}
+In detail, $8p\ge5M-4$ and $M/4\le q\le M-p-2\le 3M/8-3/2$.
+Both $b,k\ge5M/4-q$, so $k-1$ and $b+1$ are at least $2q$.
+Thus $w\ge q$, using $2t\ge b+1$. Also
+$2u\le M-2q-5$ as above. Since $p_1+q\ge p+2q\ge
+u+(b+1)/2+2q\ge u+M+1/2$, integrality gives $d_0\ge M+m$.
+We have $m\le b-p-q-1\le M/8-1/2$ and $h\ge b+q$.
+For the first bound in \eqref{bounds2}, if $2w\ge k-1$ then
+$2h\ge L+2u$. Otherwise $2w\ge2t\ge b+1$, so
+$2v-L-2u\ge2M-b-k+2$. The other bound follows by substituting
+$m\le b-p-q-1$ and $8p\ge5M-4$.
+
+Since $w\ge q$, we need only place $B_1$ with its root in the
+remaining $H$, after which the quotas of all other branches are
+at most~$p_3\le q\le w$, so the marked-list argument finishes. Use $a,f$ for its group orders.
+For $a\ge f$, deleting the genuine terminals in $I$ leaves at most
+$m+f$ vertices. Fit them in $H$ by \eqref{bounds} and restore
+the terminals by the free indegree bound $d_0\ge b$.
+
+Suppose $f>a$. We claim at least $2m$ free sites in $H$ have
+free outdegree at least $b-1$. As in \eqref{average}, the sum of
+the $h$ free outdegrees minus $h(b-2)$ is at least
+\begin{equation*}
+       S(h)=h(q-u)+(2h-L)(k+2u+2)/2.
+\end{equation*}
+Since the outdegrees are at most $z$, it suffices that
+$S(h)>2m(z-b+2)$. Now $S(v)-S(h)=(M-b)(z-b+2)$. By
+\eqref{bounds2} it suffices to show
+\begin{equation*}
+     4v(q-u)+2(2v-L)(k+2u+2)>(3M-8q-4)(q+u+k+2).
+\end{equation*}
+The left side is bounded below using $L\ge7M/2-1$,
+$k+q\ge5M/4$, $q\ge u$ and \eqref{bounds2} by
+\begin{equation*}
+ (7M+4u-2)(q-u)+4u(5M/4-q+2u+2)
+    =(7M-2)q-2Mu+10u+4u^2 .
+\end{equation*}
+The right side is at most $(M-4)(5M/4+u+2)$ by $k\le M$,
+since $(3M-8q-4)(q+u+M+2)$ decreases for $q\ge M/4$.
+Taking $q=M/4$ in the lower bound leaves a difference of
+$(M-4u)(M-2u)/2+5M/2+14u+8>0$, proving the claim.
+
+As in the outward majority argument of Lemma~\ref{single}, place
+$O'$ on these sites by induction since its order is at most $m$.
+The root has at least $d_0-m+1\ge M+1$ free predecessors for
+the incoming group. Restore the genuine outward terminals using
+the degree condition on their parents. Every missing component
+has order $j\le c\le m$ and sends an arc into $O$. Its parent
+has at least $d_0-b+j\ge2j$ free predecessors. This completes
+the placement and the proof.
+\end{proof}
+
+\section{The second largest branch}\label{sec:thirds}
+\begin{theorem}\label{bmain}
+Suppose $n\ge3$, $N=n-1$ and Sumner's bound holds at all orders
+from $2$ to $n-1$. At a source or sink $o$ of an oriented tree
+$T$ of order $n$, let $M,K$ be the largest and second largest
+component orders of $T-o$, counting ties. If
+\begin{equation*}
+                     2M\le n,\qquad 3K\le2(N-M),
+\end{equation*}
+then $T$ embeds in every tournament on $2N$ vertices.
+\end{theorem}
+
+Thus at a pure centroid of a first failure, the second largest
+branch is larger than twice the total size of all branches after the first two.
+In particular $K>(N-1)/3$. Together with $9M>4N$ this gives
+$M+K>22N/27$.
+
+Assume an omission. The key step here is to lower the number of vertices we
+need to place on predecessors of the proposed centroid image.
+A score estimate then lets another branch make up the difference.
+
+\subsection{Choosing the number to place on predecessors}
+
+By reversing arcs we can take $o$ to be a source. Write $X$ for
+a largest branch at $o$ and $S=N-M$. By Theorem~\ref{nmain}
+$9M>4N$, so
+\begin{equation*}
+      M\le S+1,\quad 5M>4S,\quad 3K\le2S,\quad 9K<4N.
+\end{equation*}
+We propose to send $o$ to a site $x$ of maximum outdegree
+$z=N+u$ in the tournament $G$, with $u\ge0$. Write $H$ for its
+successors and $R$ for its predecessors, so $r=|R|=N-u-1$ is a
+lower bound for every indegree in $G$. Write $\dd^\pm_D(y)$ for
+degrees toward a set $D$, and leave off the subscript for
+degrees in $G$.
+\paragraph{Root quotas and groups.}
+For a rooted tree $B$ of order $b$ write $I,O$ for the vertices
+reaching the root and reached from the root, respectively,
+including the root in each. Let $L_-,L_+$ count childless
+vertices in those two reaches, using one for a singleton.
+Put $c=b-|I\cup O|$. Lemma~\ref{reach} supplies the quota
+\begin{equation*}
+                p_B=\max(0,L_-+L_+-c-2)\le\max(0,b-2).
+\end{equation*}
+This means that for $2b\le n'\le n$ a host of order at least
+$n'+b-2$ with at least $b+p_B$ marked sites contains $B$ with
+its root on a mark. The smaller-order assumption persists for
+$n'$. In particular, after placing branches using $w$ sites
+of $R$, if the remaining total order is $h$ then there are
+$n+h-2$ free sites, $h+u+w$ of them in $H$. Mark the latter.
+A remaining branch $B$ can be placed next whenever
+\begin{equation}\label{test}
+                     p_B\le h-b+u+w .
+\end{equation}
+
+At a branch root, the child subtrees fall into two groups according
+to the directions of their first arcs. Write $s_B,D_B$ for their
+total orders, smaller and larger respectively. By induction a
+group of order $j$ fits on any $2j$ sites, giving each subtree
+twice its order. If its available set of at least $2j$ sites
+includes $j+d$ sites of $R$, $0\le d\le j$, we can ensure $d$
+images there by including these $j+d$ among the $2j$.
+
+\paragraph{A target for the largest branch.}
+Write $P=p_X$. Let $B,C$ have the two largest quotas outside
+$X$, in that order. They exist since $K<S$. Put
+\begin{equation*}
+   b=|B|,\qquad k=|C|,\qquad p=\max(p_C,p_B-(S-b)).
+\end{equation*}
+Once $X$ is placed using $w$ sites of $R$, we can finish if
+$u+w\ge p$. Indeed apply \eqref{test} to $B$, then to all
+remaining branches in any order. Thus $u<p$, for otherwise
+we could place $X$ first since $P\le M-2\le S$. We have
+\begin{equation}\label{small}
+    p\le p_B,\quad p+2\le\min(b,S-b,S-K),\quad
+    2p+4\le S,\quad 2K+u<N .
+\end{equation}
+In fact $p_C$, if positive, is at most $k-2\le S-b-2$.
+Also $p_B-(S-b)\le2b-S-2\le S-b-2$ by $3b\le2S$.
+Either $b=K$ or $b\le S-K$, proving the bounds since $M>K$.
+
+By Lemma~\ref{single}, a branch $Y\ne X$ with
+$p_Y\ge p$ can be placed first with root in $H$ using at least
+$\min(D_Y,t)$ sites of $R$, where $t=p-u$. The lemma is local
+to that branch. Its inequalities hold because $9K\le4N$,
+$3p+6\le N$ and $u\ge0$. A change of source image cannot be
+needed by \eqref{small}.
+
+After a branch of order $b$ has used $w$ sites of $R$, put
+$L=2N-1-b$ and $h=N+u-b+w$. In the free tournament some site of
+$H$ has outdegree at least
+\begin{equation}\label{av}
+ L-z-1+\frac{(2h-L)(2z-L+1)}{2h}
+ \ \ge\ \min(N-b-u-2,N-2b+u-1+2w).
+\end{equation}
+Indeed, sum outdegrees on the $h$ sites to obtain at least
+$L(L-1)/2-(L-h)z$, and use $0\le2z-L+1\le2h$ by $2N\ge3b+2$.
+Every free indegree is at least $L-z-1$.
+
+\paragraph{Ordering two branches before $X$.}
+Suppose $D_B\ge t$. Then placing $B$ first gives $w\ge t$,
+and $X$ fits next whenever $P\le S-b+p$. Every other quota
+would then be covered. Hence $P>S-b+p$.
+
+Suppose instead $D_B<t$. Then $2t\ge b+1$ gives $p\ge2u+3$.
+Also $p_B-(S-b)\le2b-S-2\le b/2-2<t$, so $p=p_C$ and
+$k\ge p+2$. We claim
+\begin{equation}\label{force}
+                   2P\ge S\quad\text{or}\quad P\ge S-k+u+1.
+\end{equation}
+If $D_C\ge t$ take $C$ first. Otherwise take the order $i,j$
+of $B,C$ maximizing $D_i+s_j$. Denote the respective orders by
+$b_i,b_j$. The first branch can be planted using
+$w\ge\min(D_i,t)$ sites of $R$. We have $D_j<t$ and
+\begin{equation*}
+             w+s_j\ge \min\left(\left\lceil
+                 \frac{b+k-2}{2}\right\rceil,b\right).
+\end{equation*}
+Indeed, if $D_C\ge t$, then $w+s_B>D_B+s_B=b-1$.
+Otherwise use $(D_B+s_C)+(D_C+s_B)=b+k-2$.
+
+By \eqref{av} some free site of $H$ has both free degrees at
+least $2D_j$. Indeed $b_i+2p\le S+p<N$, and if $2w<b_i-1$
+then $w\ge t$ and $2b_i<N$. Further $r-w\ge b_j-1+2s_j$,
+since $w\le b_i$ and $M-u\ge2s_j$. For the latter bound note
+$2s_j\le\min(b_j-1,2p-2u-2)$, and $b_j+p\le S-2$.
+If both arguments exceeded $M-u$, we would have
+$3M-u<2S$, impossible by $5M>4S$ and $4u<S$.
+Thus one neighborhood contains at least its group order plus
+$s_j$ free sites in $R$. Place the second branch with at least
+$s_j$ images there. Since $w+s_j\ge p$, we can finish by
+\eqref{test} unless
+\begin{equation*}
+                 P>S-b-k+u+w+s_j .
+\end{equation*}
+This implies \eqref{force}, using integrality.
+
+\paragraph{Reducing the target.}
+Summarizing, we have the following two cases. In each, set a
+target $T_0$ for the number of images of $X$ in $R$ as shown.
+\begin{align}
+  D_B\ge t&:\quad P>S-b+p,\quad T_0=t, \label{full}\\
+  D_B<t&:\quad p=p_C\ge2u+3,\quad
+          \eqref{force}\text{ holds},\quad T_0=t-\lfloor2u/3\rfloor .
+          \label{red}
+\end{align}
+In particular $T_0>0$ and $P\ge p+2$. We will repeatedly use
+the following bounds for any $m\le M-P-1$,
+\begin{equation}\label{short}
+       m\le S-p-1,\qquad r\ge M+m,\qquad 3m+u\le2M+7 .
+\end{equation}
+The first two follow by $M\le S+1$, $P\ge p+2$ and $u<p$. For the third,
+use either $P\ge S/2$ and $u<S/2$, or
+$P\ge S/3+u+1$ by $b,k\le2S/3$.
+
+We claim that placing $X$ with root in $H$ using $w\ge T_0$
+sites of $R$ suffices. Only \eqref{red} with $w<t$ needs proof.
+Apply the first expression of \eqref{av} with $L=M+2S-1$ and
+$h=S+u+w$. This gives a site of $H$ with both free degrees
+at least $2D_B$. Indeed
+\begin{equation*}
+    2(2z-L+1)=2(M+2u+2)\le3h,\qquad
+    L-2h\le S-2p+4u/3
+\end{equation*}
+by $S\ge4u+10$ and $M\le S+1$, while
+\begin{equation*}
+    L-z-1-2D_B\ge S-2p+u\ge\tfrac34(S-2p+4u/3).
+\end{equation*}
+Place $B$ using at least $t-w$ sites of $R$. Both groups have
+order at least $b-t\ge u+2\ge t-w$, and
+$r-w\ge b-1+2(t-w)$ since $b+2p<N$. This proves the claim.
+
+\paragraph{Two easy placements.}
+Write $a,f$ for the total orders of the incoming and outgoing
+groups of $X$, $s=\min(a,f)$, $D=\max(a,f)$ and
+$\Delta=M+u-S$. Thus $a+f=M-1$ and $r-1=2(M-1)-\Delta$.
+If $D<T_0$, place $B$ first as above, using $w$ sites of $R$
+with $2w\ge b-1$ or $w\ge t$. The minimum in \eqref{av} is at
+least $2D$ by $b+2p<N$, $2b<N$ and $D<t$. Use that site for the root
+of $X$. If $w<t$, both groups have order at least $t-w$ since
+$s\ge M-t$, $2w\ge p+1$ and $3p\le2M$. Also
+$r-w\ge M-1+2(t-w)$ since $2p\le S$. Hence $B,X$ together
+can use at least $t$ sites of $R$ and we finish by \eqref{test}.
+
+If $s\ge T_0$ and $2s\ge\Delta$, some site of $H$ has outdegree
+at least $r-1$ by summing, since $N(2N-1)-(r+1)z\ge z(r-1)$.
+Its indegree excluding $x$ is at least $r-1$ as well, so both
+degrees suffice for placing the groups. Since $r\ge a+f+2T_0$,
+one group can use at least $T_0$ sites of $R$.
+
+\subsection{Inward majority}
+
+It remains to treat $D\ge T_0$ with either $s<T_0$ or $2s<\Delta$.
+Assume first $a\ge f$. A terminal of $I$ or $O$ is \emph{genuine}
+if childless in $X$. Each nongenuine nonroot terminal has a
+child outside the reaches, distinct for distinct terminals.
+The number $A$ of genuine terminals in $I$ therefore satisfies
+$A\ge L_- -c\ge P+1-f$. Delete these terminals and the outgoing
+group, leaving a tree $Y$ of order $m=M-f-A\le M-P-1$.
+
+For $0\le d\le T_0$ call a site available if it is in $H\cup R$
+and has at least $d$ predecessors in $R$. An unavailable site of
+$H$ has at most $2u+d$ successors in $H$. For $d>0$, at most $2d-1$ sites of $R$ are unavailable by averaging. For $d=0$ all sites except $x$ are available. Thus at least
+$2N-1-4(u+d)\ge2M+7$ sites are available, by averaging also in
+the excluded subset of $H$. At least
+\begin{equation}\label{count}
+        \min(N-3u-2d-1,N+u-4f+1)
+\end{equation}
+sites in $H$ are available and have global outdegree at least $2f$,
+since the excluded sites now have outdegree within $H$ at most
+$\max(2u+d,2f-1)$.
+
+\paragraph{If $2f<\Delta$.}
+Then $2f\le u$, and $A\ge T_0$. Set $d=T_0$. The count
+\eqref{count} is at least $2m$. Indeed
+\begin{equation*}
+     N-3u-2T_0-1-2m\ge
+     S-M+1+2(P-p)-u+2(t-T_0)\ge0
+\end{equation*}
+by \eqref{full} or \eqref{red}, using $P\ge p+2$ and $2\lfloor 2u/3\rfloor\ge u-1$ in the latter case. We wish to place $Y$ on
+available sites with its root in $H$ retaining $2f$ free successors.
+If all these candidate sites in $H$ have outdegree at least
+$2f+m$, simply place $Y$ on them by induction. Otherwise put its
+root at one of outdegree less than $2f+m$. It has at least
+$2M+7-(2f+m)\ge2m$ available predecessors, since
+$2f\le u$ and \eqref{short}. Place the entire remaining
+group of $Y$ there, leaving all successors free.
+
+Place the outgoing group of $X$ on free successors. Restore
+genuine terminals in $R$ until at least $T_0$ images lie there.
+Every parent has $T_0$ predecessors in $R$. Restore the rest
+using the global indegree bound $r\ge M$.
+
+\paragraph{If $2f\ge\Delta$.}
+Here $f<T_0$. Try a root $y\in H$ with $\dd^+(y)\ge2f$
+and $e=\dd_R^-(y)\ge a+T_0-f$. Both degrees suffice since
+$r-1\ge2a$. Take at least $\min(T_0,e-a)$ incoming images in
+$R$. Any deficit from $T_0$ is at most $f$ and can be supplied by
+the other group since $r\ge a+f+T_0$. If this placement fails,
+every $y\in H$ with $\dd^+(y)\ge2f$ satisfies
+\begin{equation}\label{spare}
+        \dd_R^+(y)\ge r-a-T_0+f+1\ge2f+S-p+1.
+\end{equation}
+
+Set $d=T_0-f$ and mark available sites in $H$ with global
+outdegree at least $2f$. We have at least $\min(2m,M-f)$ marks.
+Indeed the first term of \eqref{count} is at least $2m$ since
+$2f\ge\Delta$. The second is at least $M-f$ if $3f\le S+u$.
+Otherwise $S+u<3f<3(p-u)$ implies $8u<S-12$. At most
+$N(2u+1)/(N+u-2f+1)\le4u+2$ sites globally have outdegree less
+than $2f$, by summing the deficits from $z$ and using $4f\le N$.
+Subtracting $4u+2$ from the first term still gives at least
+$2m$, since $2f>2S/3>5u+2$.
+
+The inward reach $I'$ of $Y$ is $I$ without the $A$ terminals.
+Its terminal count $L'$ is at most $L_-$, since each new terminal
+has a deleted child. The outward reach of $Y$ is a singleton.
+Thus
+\begin{equation*}
+        m+p_Y=\max(m,|I'|+L'-1)\le\min(2m,M-f).
+\end{equation*}
+Indeed $L'-A$ is bounded by the number of nongenuine terminals
+of $I$, at most $M-f-|I|$ by their separate children.
+
+Use the marked root theorem on the available sites with $n'=2m$,
+or a single mark for $m=1$. The required $3m-2$ sites are
+available. Restore genuine terminals until at least $d$ images
+are in $R$, using $A\ge d$ and the availability of the parents.
+At most $\max(m,d)\le S-p+1$ sites of $R$ have been used.
+By \eqref{spare} place the outgoing group wholly in $R$,
+giving at least $T_0$ images there. Restore the other terminals
+by the global indegree bound.
+
+\subsection{Outward majority}
+
+Suppose $f>a$. Then $f\ge T_0$. Try a root in $H$ with at
+least $2f$ successors overall and at least $f+T_0$ in $R$.
+This allows direct placement of both groups since
+$r-1\ge2a$. Assume the test fails.
+
+Delete the $A\ge L_+-c\ge P+1-a$ genuine terminals of $O$,
+leaving $O'$ of order $m\le M-a-A\le M-P-1$. Call a site
+of $H$ good if it has outdegree at least $M-1$ and at least
+$T_0$ successors in $R$. Let $g$ count good sites, $\ell$ count
+sites in $R$ of outdegree less than $M$, and $E$ count arcs from
+$H$ to $R$. Since every member of $R$ beats $x$, we have
+\begin{equation*}
+     E=\frac{r(r+1)}2+\sum_{y\in R}(z-\dd^+(y))
+        \ge \frac{r(r+1)}2+\ell(S+1).
+\end{equation*}
+Allow each site of $H$ to send $T_0$ arcs to $R$, and good sites
+a further $f$ each. A site exceeding its allowance has outdegree
+at most $M-2$ if nongood, and at most $2f-1$ if good by the
+failed test. Subtracting internal arcs among the $j$ sites
+exceeding their allowances bounds the total excess by
+$j(M-2-T_0)-j(j-1)/2\le (M-T_0)^2/2$. Thus
+\begin{equation}\label{upper}
+    F+2\ell(S+1)\le 2gf,\qquad
+    F=r(r+1)-2zT_0-(M-T_0)^2.
+\end{equation}
+
+\paragraph{Two estimates for $F$.}
+In case \eqref{full} we have $F>4mM$. Indeed $T_0=t$ and
+$m\le M-S/3-p-2$, giving
+\begin{align*}
+ F&=(N-p)^2-M^2-(N-u)+2t(M-2p+t),\\
+ F-4mM&\ge S^2+2(M-S)p+p^2+M(10S/3-4M+8)\\
+      &\qquad -N+u+2t(M-2p+t).
+\end{align*}
+Here $|M-S|\le S/5$ by $S\ge6$, so the first three terms
+sum to at least $24S^2/25$. Also $M(10S/3-4M+8)\ge
+4M-2S(S+1)/3$, and $M-2p>-S/5$ gives
+$2t(M-2p+t)\ge-S^2/50$. These prove the estimate.
+
+In case \eqref{red} we claim
+\begin{equation}\label{lower}
+                    F>2M(S-T_0).
+\end{equation}
+Write $\lambda=M-S$, $V=S-4u\ge10$, $W=3S-10u-8$.
+We have $6T_0\le W$ by $2p\le S-4$. Expanding gives
+\begin{align*}
+ 36(F-2M(S-T_0))={}&(W-6T_0)(W+6T_0+12u-12\lambda)\\
+ &+27S^2-120Su+56u^2-24S-28u-64\\
+ &+12\lambda(3S-16u-11).
+\end{align*}
+The first product is nonnegative since $\lambda\le1$ and
+$S\ge4u+10$. Also
+\begin{equation*}
+     5\lambda(3S-16u-11)\ge -3SV-5(4u+11)
+\end{equation*}
+by $-S/5<\lambda\le1$ and
+$-4u-11\le3S-16u-11\le3V$.
+Thus $180(F-2M(S-T_0))$ is at least
+$99V^2+336Vu+40u^2-120V-860u-980>0$.
+
+Still in \eqref{red}, put $U=\max(2m,S)$. We have the stronger
+\begin{equation}\label{strong}
+                       F>2M(U-T_0).
+\end{equation}
+Only $2m>S$ needs proof. In this event $P<S/2$ since $M\le S+1$.
+By \eqref{force}, $m\le M-S/3-u-2$.
+Put $d=S+1-M\ge0$. Expanding now gives
+\begin{align*}
+ F-2M(2m-T_0)
+ &\ge S^2-2MS/3+4M+4Md+2(1-d)(u+T_0)\\
+ &\qquad +2u^2-(u+T_0)^2-N+u>0.
+\end{align*}
+Indeed $u+T_0\le S/2$, $4M>S$ and
+$S^2-2MS/3-S^2/4\ge S^2/12-2S/3$, while $4M-N>2S/3$.
+
+\paragraph{Placing the outward reach.}
+If $g\ge\min(2m,M)$, put $O'$ entirely on good sites.
+Induction gives $2m$ as a sufficient bound. Also $O'$ has
+at most $L_+$ terminals since each new terminal replaces a
+deleted child. Thus Lemma~\ref{arb} gives $m+L_+-1\le |O|+c-1\le M$
+as a sufficient bound, with a singleton immediate.
+Otherwise $g<\min(2m,M)$ and \eqref{upper} rules out
+\eqref{full}. In case \eqref{red}, \eqref{lower} implies
+\begin{equation*}
+          4mf>2gf\ge F>2M(S-T_0)\ge M^2 .
+\end{equation*}
+Hence $m>a$ since $4f(M-f)\le M^2$. It follows that
+$|O|=m+A\ge m+P+1-a\ge T_0+1$.
+Reinstate enough genuine terminals to obtain an outward tree
+of order $m'=\max(m,T_0+1)$. We have $2(m'-1)\le U$.
+
+Some good site has at least $2(m'-1)$ successors in $R$ of
+outdegree at least $M$. Otherwise every good site sends at most
+$U+\ell$ arcs to $R$. Allow good sites that many arcs and
+nongood sites $T_0$ as before. Repeating the upper count with
+only nongood sites exceeding their allowances gives
+\begin{equation*}
+        F+2\ell(S+1)\le2g(U+\ell-T_0)
+           \le2M(U-T_0)+2\ell(S+1),
+\end{equation*}
+contrary to \eqref{strong}. Place the root on the indicated
+good site and all $m'-1$ other vertices of the enlarged tree
+on those successors by the group rule. In particular $T_0$
+images already lie in $R$.
+
+\paragraph{Restoration.}
+The root still has at least $2a$ free predecessors.
+Indeed in the first placement there are at least $r-m\ge2a$,
+and in the second all other vertices of the outward tree lie
+on successors of the root. Place the incoming group there.
+When $O'$ is wholly in $H$, ensure at least $\max(0,T_0-A)$
+incoming images in $R$. Indeed $T_0-A\le a$, and the root has
+at least $r-2f+1\ge a+T_0-A$ predecessors in $R$ since $2f$
+successors there would have permitted direct placement.
+Restore genuine terminals in $R$ until at least $T_0$ sites
+there are used, using the goodness of the parents.
+
+In both placements every parent of a remaining genuine terminal
+has at least $M-1$ successors other than $x$. This follows
+from goodness in $H$ and the outdegree requirement in $R$.
+Restore those terminals greedily. Each still missing component
+sends an arc into $O$ and lies outside both reaches, since the
+incoming group has been placed. Its order $j$ satisfies
+$j\le c\le M-P-1\le S-p-1$ by the quota formula, so the parent has
+at least $r-M+j\ge2j$ free predecessors. Place the components
+successively by induction. This proves Theorem~\ref{bmain}.
+\hfill$\square$
+
+\paragraph{The remaining case.}
+By Theorem~\ref{centroid}, we may choose a centroid~$o$ and assume it is a source. Let~$X,Y$ be its two largest branches of orders~$M\ge K$, and let~$s=N-M-K$. Theorem~\ref{bmain} gives~$K>2s$. If~$K\le2$, then~$s=0$ and~$M\le K+1$. We may use any site of outdegree at least~$N$ for~$o$ and place~$X$ followed by~$Y$, since the first quota is at most~$K$ and the last is zero. Thus~$K\ge3$.
+\section{A sink at a large branch root}\label{sec:sink-cut}
+
+We continue with~$M\ge K\ge3$, $M\le K+s+1$ and~$K>2s$. We write~$P_B=p_B$ for the reach quota of any branch at~$o$.
+
+\begin{lemma}\label{lem:sink-cut}
+If the root of $X$ is a sink, then $T-Y$ rooted at $o$ has
+quota $s+1$. If the root of $Y$ is a sink, then $T-X$ rooted
+at $o$ has quota zero.
+\end{lemma}
+\begin{proof}
+We prove the statements together. Let $B$ be the branch with
+sink root $v$ and let $D$ consist of $o$, the branch $B$ and
+the other $s$ vertices. Write $m=|B|$, $d=m+s$, $k=N-d$ and
+$Q$ for the proposed quota. Thus
+\begin{equation*}
+\begin{array}{c|ccccc}
+ B&m&k&d&Q&h=n+|D|-2\\ \hline
+ X&M&K&M+s&s+1&2M+2s+K\\
+ Y&K&M&K+s&0&2K+2s+M .
+\end{array}
+\end{equation*}
+In particular $|D|=d+1$ and $h=2d+k$. Work in a tournament
+of order $h$ with set $R$ of $d+1+Q$ marks, by restriction.
+Write $P=P_B$. We have $P_X>0$ in the missing tree, since
+otherwise at a site of outdegree at least $N$ one can place
+all branches at $o$ with roots on successors, taking $X$ last.
+
+Let $q$ be the minimum list quota of the children of $o$ in $D$,
+and $A$ that of the children of $v$ in $B$. By taking $B$ last
+or first, respectively,
+\begin{equation}\label{eq:sink-q}
+ q\le P,\qquad q\le\max(0,P-s,s-2)\le k-1 .
+\end{equation}
+In the last bound use $P\le m-2$, $m\le k+s+1$ and $k>2s$.
+Also $A\le m-3$ by the elementary quotas.
+If a mark has outdegree at least $d+q$, use it for $o$ and
+plant the list there. Otherwise every mark has indegree at
+least $d+k-q$. Thus we may assume
+\begin{equation}\label{eq:sink-delta}
+                  \delta=A+q-k>0 .
+\end{equation}
+Indeed if $A\le k-q$, plant $o,v$ and the $s$ other vertices
+on marks by the smaller-order hypothesis. This needs $2s+2$
+marks, available since $m>2s$. The site of $v$ retains at least
+$m-1+A$ free predecessors for the children in $B$. The number
+of free sites is $h-(s+2)=n+(m-1)-2$, as required.
+
+\paragraph{Available marks.}
+Call a mark good if its outdegree is at least $N-A$.
+If marks $x\to y$ satisfy $\deg^+(x)\ge2s+1$ and $y$ is
+not good, use them for $o,v$. Plant the $s$ other vertices
+on successors of $x$ avoiding $y$. Each component can be given
+twice its order. The site $y$ had at least $h-(N-A)=d+A$
+predecessors, so $m-1+A$ are still free and we can finish.
+
+There are no marks of outdegree at most $2s$.
+All such marks fail to be good since $N-A\ge k+s+3>2s$.
+If their number $l$ is at least $2s+2$, plant $o,v$ and the
+other $s$ vertices on them and finish as above. Otherwise, they
+beat every mark of outdegree greater than $2s$ by the preceding
+paragraph. For $l>0$ their average outdegree is at least
+$|R|-(l+1)/2\ge m>2s$, impossible. Now two marks failing to
+be good would give the preceding pair in one order. Hence there
+are $g\ge d+Q$ good marks.
+
+\paragraph{Leaves at the sink.}
+Let $L$ count childless vertices of $B$, and $J$ those sending
+their edge to their parent. We have
+\begin{equation}\label{eq:sink-charge}
+                    A\le L-1,\qquad P+A\le2J-1 .
+\end{equation}
+Indeed $A>0$ by \eqref{eq:sink-q} and \eqref{eq:sink-delta}.
+Also $P>0$, as already shown for $X$, and for $Y$ by
+$A<k$ and $q\le P$. Choose a child tree $F$ at $v$ of largest
+quota $e\ge A$, rooted at $w$. Nonroot reach terminals of $F$
+have disjoint descendant trees, each containing a childless
+vertex. Its root is terminal in at most one reach since $e>0$.
+Thus $e\le L-1$.
+
+For the second inequality use subscripts $B,F$ for the reach
+counts. Let $t_B,t_F$ count terminals of the respective inward
+reaches that still have children. We have
+$L^-_B\le J+t_B$ and $L^-_F\le J+t_F$, since $w$ is not
+childless. Each nonroot terminal counted by $t_F$ has a
+separate child outside both reaches of $F$, so $c_F\ge t_F-1$.
+Similarly choose a child outside both reaches of $B$ for each
+terminal counted by $t_B$. Every nonroot terminal of the outward
+reach at $w$ is also outside both reaches of $B$, and at most
+one of these terminals can be among the chosen children.
+Indeed its parent must reach $v$ and be reached from $w$,
+so is $w$ itself. Thus $c_B\ge t_B+L_F^+-1$, also when the
+outward reach of $F$ is a singleton. Since $L_B^+=1$, adding
+the two positive quota formulas yields $P+e\le2J-1$.
+
+We now have $2J\ge k+2$, in particular $J>s$. If
+$2(d-L)\le d+Q$, plant all of $D$ except the $L$ leaves of
+$B$ on good marks by the smaller-order hypothesis. The tree
+left has order $d+1-L\ge2$. Restore the leaves receiving their
+edge first. Their parents have outdegree at least
+$N-A\ge d-J$ since $A\le m-3\le k+s$.
+Restore the $J$ others last, using the indegree bound
+$d+k-q\ge d$ on marks. Hence
+\begin{equation}\label{eq:sink-L}
+                  2L<d-Q,\qquad 2A\le d-Q-3 .
+\end{equation}
+
+\paragraph{Two marks with common successors.}
+Over ordered pairs of distinct good marks, the mean number
+of common successors in the host is at least
+\begin{equation*}
+         N-A-\frac{hg}{4(g-1)}
+              >N-A-\frac h4-1 .
+\end{equation*}
+Indeed the sum of $|N^+(x)\setminus N^+(y)|$ over these pairs
+is at most $hg^2/4$, since each site contributes $a(g-a)$
+if $a$ good marks beat it. For the strict inequality, $d\ge6$
+by $k+1\le P+A\le2L-1\le d-2$ and $k\ge3$. Thus
+$h\le3d+1<4(g-1)$.
+
+If $B=X$, we have $2L\le M-2$, so
+$\delta\le2L-1-K\le s-2$. Also $2A\le M-4$, so the
+mean exceeds $(3K+2s)/4+1>2s$.
+If $B=Y$, we have $P+A\le K+s-2$. Hence $q\le s-2$,
+since $A+q>M$ and \eqref{eq:sink-q} hold.
+Thus $2\delta\le K+s-3+2s-4-2M\le s$, and the mean
+exceeds $3M/4+1/2>3s/2$ by \eqref{eq:sink-L}.
+
+In either case $1\le\delta\le s$, and we can choose good
+marks $x\to y$ having at least $s+\delta$ common successors.
+Use $x,y$ for $o,v$. Among $2s$ successors of $x$ other than
+$y$, include at least $s+\delta$ of the common successors.
+Place the $s$ other vertices there, using at least $\delta$
+common successors. Now $y$ has at least
+\begin{equation*}
+               d+k-q-1-(s-\delta)=m-1+A
+\end{equation*}
+free predecessors. Place the children of $v$ with their roots
+on those marks to finish.
+\end{proof}
+
+\begin{corollary}\label{cor:large-mixed}
+The roots of both $X,Y$ are mixed vertices of $T$.
+\end{corollary}
+\begin{proof}
+We use the two-list inequality at a mixed vertex, asserting
+that the largest branch order plus the two list quotas exceeds
+$N+1$. If the root of $Y$ were a sink, $T-X$ would have
+quota zero. At the root of $X$ put $T-X$ first among incoming
+branches. If this root is mixed, the two list quotas now sum
+to at most $M-1$, while the largest order is $N-M+1$,
+impossible. If it is a sink, use a site of indegree at least
+$N$ and place $T-X$ last, with all roots on predecessors.
+
+Now suppose the root of $X$ is a sink. Write $N+u$ for the
+maximum outdegree in the omitted tree's host. Then
+$0\le u\le K-s-3$, by taking $X,Y$ first in this order
+at $o$, since their list together with the remaining branches
+has quota at most $K-s-2$. At the mixed root of $Y$ put $T-Y$
+first among incoming branches with quota $Q=s+1$. Write $i$
+for the total order of other incoming branches, $f=K-1-i$
+for the outgoing total. The incoming list quota $p$ is at most
+$\max(Q-i,i)$. Since the largest order here is $N-K+1$,
+the two-list inequality gives $p>i$, hence $p=Q-i$.
+At the maximum outdegree site we have at least $N\ge2f$
+successors. We cannot also have $N-K+1+i+p$ predecessors,
+since then the outgoing branches fit on successors and the
+incoming list can use predecessors as marks. This gives
+$N-1-u<N-K+1+Q$, or $u\ge K-1-Q=K-s-2$, impossible.
+\end{proof}
+\section{A mark for the complement of the largest branch}\label{sec:comp}
+
+Keep the notation of Section~\ref{sec:sink-cut} and write~$S=K+s$. Let~$B=T-X$, rooted at~$o$. Its order is~$S+1$, which may exceed~$n/2$. Write~$O$ for the outward reach from~$o$ in~$B$, $L$ for its terminal count and~$c=S+1-|O|$.
+
+\begin{lemma}\label{lem:comp}
+The number~$Q=\max(0,L-c-1)$ is a quota for~$B$.
+\end{lemma}
+\begin{proof}
+Work on~$h=2S+M$ sites with~$S+1+Q$ marks, by restriction. Write~$v$ for the root of~$Y$, and~$i,f$ for the total orders of its incoming and outgoing child trees inside~$Y$. Thus~$i+f=K-1$. Write~$P=p_Y$ and let~$q$ be the minimum list quota of the branches of~$B$ at~$o$. Taking~$Y$ last or first gives
+\begin{equation*}
+ q\le P,\qquad q\le\max(0,P-s,s-2),\qquad M-q\ge s\,.
+\end{equation*}
+Here~$K>2s$ and~$M\ge K$. If some mark has outdegree at least~$S+q$, use it for~$o$ and place its child trees with roots on successors. Otherwise every mark has indegree at least~$S+M-q$.
+
+Plant~$O$ on the marks using Lemma~\ref{arb}, since~$|O|+L-1\le S+1+Q$. Use the order maximizing forward arcs in that proof and assign~$v$ first among the children of~$o$. Its site is second in this order, since adjacent pairs point forward. Any omitted component of order~$b$ and quota at most~$M-q$ can be restored using the free predecessors of its attachment parent as marks. There are at least~$b+M-q$ of them, and at least~$n+b-2$ free sites.
+
+\paragraph{A component that cannot be restored directly.}
+Such a component must lie in~$Y$, since the other branches total~$s$. If it attaches below~$v$, it misses both reaches in~$Y$, so a positive~$P$ is at most~$K-2-2b$. This is impossible since its quota plus~$P$ exceeds~$M$ and its quota is at most~$b$. Thus each exception attaches at~$v$. Let~$e$ be the largest exceptional quota. Then
+\begin{equation*}
+       M-q<e\le i-2=K-f-3\,.
+\end{equation*}
+In particular~$q>0$. If~$q\le P-s$, the count of negative childless vertices~$J$ in~$Y$ from the proof of Lemma~\ref{reach} gives
+\begin{equation*}
+ M+s<P+e\le K-i+2J-2=f+2J-1\,.
+\end{equation*}
+For use here we need the sharper alternative from that proof. If~$i+e\le K-1+M-q$, we can finish directly. Indeed, if the image of~$v$ has indegree at least~$S+e$, restore every component at its present parent. Otherwise its outdegree is at least~$N-e$. Keep the images of~$O$ outside~$Y$ and that of~$v$, discarding the rest. At most~$s+1$ sites outside~$Y$ are occupied. The free successors of the image of~$v$ number at least~$M+K-1-e\ge 2f$. Use these for the outgoing group. At least~$K-1+M-q$ predecessors are free for the incoming group with its roots marked. Restore the remaining components outside~$Y$ as before.
+
+If instead~$i+e>K-1+M-q$, then~$2J\ge P+M-q+2\ge M+s+2$. Plant~$B$ without these~$J$ leaves entirely on marks by the smaller-order hypothesis, since~$2S-2J\le S+1$. Restore the leaves using the indegrees of their parents. This deals with~$q\le P-s$.
+
+\paragraph{A new pair of sites.}
+We may now assume~$q\le s-2$. Put
+\begin{equation*}
+ A=M+2f+3,\qquad C=\{y\text{ marked}:\dd^+(y)\ge s+A\}\,.
+\end{equation*}
+The second mark of the order above belongs to~$C$. Otherwise, if its score~$z$ gives indegree at least~$S+e$, again restore directly. If its indegree is smaller, use~$z\ge N-e$ to replace the outgoing group as above. For the incoming group there remain at least
+\begin{equation*}
+                h-2-z-s\ge h-1-2s-A=2i-2\ge i+e
+\end{equation*}
+free predecessors. This would finish.
+
+No site~$x\in C$ beats~$2f+1$ marks outside~$C$. Otherwise place~$o$ at~$x$, and place~$v$ with its outward group of child trees on those marks by the smaller-order hypothesis. At least~$s+A-f-1\ge2s$ successors of~$x$ remain, so place the other~$s$ vertices there. Write~$y$ for the image of~$v$ and~$z$ for its score. If~$z\le s+A-f-1$, at least~$h-2-z-s-f\ge i+e$ free predecessors of~$y$ remain. Otherwise replace the outgoing group entirely on successors of~$y$. This is possible since~$z-s\ge A-f\ge 2f$ and~$x$ beats~$y$. Now~$h-2-z-s\ge i+e$ predecessors are free. In both cases the incoming group fits by its marks.
+
+Let~$r=|C|$. The second mark beats at least~$(S-1)/2$ later marks by the forward interval property. Thus~$r-1+2f\ge(S-1)/2$. The successor sets of sites in~$C$ have sizes in the interval from~$s+A$ to~$S+q-1$, of length
+\begin{equation*}
+ m=K+q-1-A\le S-M-2f-6\,.
+\end{equation*}
+Since~$4S<5M$ by Theorem~\ref{nmain}, these estimates imply
+\begin{align*}
+ r&\ge (S-1)/2-2f\ge M-S/2+11/2\ge M/3+4\,,\\
+ 4A-h-2m&\ge5M-4S+24+12f\ge24+12f\,.
+\end{align*}
+In particular~$r(4A-h-2m)>4A$.
+
+For the successor sets indexed by~$C$, the mean size of a directed set difference over ordered pairs of distinct indices is at most~$hr/[4(r-1)]$. Indeed a point contained in~$a$ of the sets contributes~$a(r-a)\le r^2/4$ to the sum. Thus for some pair the average of the two differences is at most that bound. Their sizes differ by at most~$m$, so their maximum is at most~$hr/[4(r-1)]+m/2<A$, by~$r(4A-h-2m)>4A$.
+
+Orient the resulting pair as~$x\to y$, and put~$z=\dd^+(y)$ and~$\delta=z-s-A+1$. Thus~$1\le\delta\le s$ by the score interval and~$q\le s-2$. At least~$s+\delta$ sites are common successors. Use~$x,y$ for~$o,v$. Choose~$2s$ successors of~$x$ other than~$y$, including at least~$s+\delta$ common successors. Plant the smaller branches there. At least~$\delta$ of their sites are successors of~$y$. Place the outgoing group at~$y$ on free successors, since~$z-s\ge2f$. There remain at least
+\begin{equation*}
+ h-2-z-(s-\delta)=h-1-2s-A=2i-2\ge i+e
+\end{equation*}
+free predecessors for the incoming group. This proves the quota.
+\end{proof}
+\section{The score of a neighbour and the last placement}\label{sec:last}
+
+We finish the proof of Sumner's conjecture. The tree~$T$ has a source centroid~$o$ after possible reversal, and the roots of its two largest branches~$X,Y$ are mixed. Let~$H$ be the number of sites of~$G$ with outdegree at least~$N$. We will bound~$H$ by working at the root of~$X$, then use the bound to plant~$Y$.
+
+\subsection{The restriction at the root of the largest branch}
+Write~$v$ for the root of~$X$. Within~$X$, let~$h$ be the total order of its incoming child trees and~$d=M-1-h$ that of its outgoing child trees. In the full tree the incoming total is~$a=S+1+h$. Start the incoming list with~$B=T-X$ of order~$S+1$, using the quota~$Q$ of Lemma~\ref{lem:comp}. For the other branches at~$v$ use elementary quotas. Since~$S+1\ge M$, Lemma~\ref{sweep} gives
+\begin{equation*}
+                S+1+P_A+P_D>N+1,\qquad P_D\le d\,.
+\end{equation*}
+Consequently~$P_A\ge h+2$. All terms in its list formula after the first are bounded by~$h$, so~$P_A=Q-h$ and~$Q\ge2h+2$.
+
+At least~$Q+1$ childless vertices of~$B$ receive their arc from their parent, where~$J$ denotes their total number. Indeed every other terminal of its outward reach has a separate child outside that reach. We claim
+\begin{equation}\label{eq:Hcap}
+                        H\le 2(a-J)-1\,.
+\end{equation}
+Every site of score at least~$N$ has at least~$d+P_D$ successors since~$2d\le N-1$. If there were at least~$2(a-J)$ such sites, reverse the arcs and plant~$v$ with its originally incoming side minus the~$J$ leaves on these sites. The shortened tree contains~$o,v$ and has order less than~$n$. The omitted leaves are now negative and their parents have indegree at least~$N$ in the reversed tournament. Apply the nonempty-prefix argument of Lemma~\ref{first} to this placement, with~$B$ first, omitting the~$J$ leaves from this first branch. The initial score bound in~\eqref{gap} holds at every one of the chosen sites since they meet the reversed predecessor requirement. Thus~\eqref{p} gives~$Q\ge d-P_D+2h+J+2$, impossible. This uses only the shortened placement in that argument.
+
+By Theorem~\ref{descent}, fewer than~$2d$ sites have indegree at least~$a+P_A$. All others have outdegree at least
+\begin{equation*}
+                    2N-a-P_A=N+M-1-Q\,.
+\end{equation*}
+If~$Q<M$, this gives~$H\ge2a+1$, contradicting~\eqref{eq:Hcap}. We have proved
+\begin{equation}\label{eq:core}
+          Q\ge M,\qquad H\le 2S-Q-3\le 2S-M-3\,,
+\end{equation}
+using~$J\ge Q+1$ and~$2h\le Q-2$.
+
+\subsection{A target for the second branch}
+Put~$b=K$, $P=p_Y$, and let~$i,f$ be the incoming and outgoing child totals at the root of~$Y$ within~$Y$. Write~$O_Y,I_Y$ for its reaches, $L_+,L_-$ for their terminal counts and~$c_Y$ for the number outside both. In~$B$ the outward reach has at most~$L_++s$ terminals and misses at least~$\max(i,c_Y)$ vertices, as it misses both sets separately. Since~$L_-\ge1$ and~$L_+\le b-i$, we have
+\begin{equation*}
+              M\le Q\le P+s,\qquad Q\le b+s-1-2i\,.
+\end{equation*}
+In particular~$2i\le s-1$, $f\ge i$, and~$P\ge M-s$. Place~$o$ at a site~$x$ of maximum outdegree~$z=N+u$, with successor set~$A$ and predecessor set~$R$. Thus~$u\ge0$ and~$r=|R|=N-1-u$ is the minimum indegree. Put
+\begin{equation*}
+       p=M-s-2,\qquad C=N-2b=M-b+s\,.
+\end{equation*}
+We have~$s\ge2$ since~$M-s\le b-2$. The remaining list starting with~$X$ after~$Y$ has quota at most~$p$, as~$M>2s$. If~$u\ge p$ we can place~$Y$ on successors and finish. Thus
+\begin{equation*}
+        0\le u<p,\qquad t=p-u,\qquad p\le P-2,\qquad
+        p\le b-3-2i\le f\,.
+\end{equation*}
+It suffices to place~$Y$ with root in~$A$ and at least~$t$ images in~$R$. Indeed~$N-b+u+t=N-b+p$ marks in~$A$ would remain.
+
+\paragraph{Placing the outward reach.}
+If a site in~$A$ has at least~$2f$ successors and at least~$f+t$ in~$R$, use it for the root. It has at least~$r-1\ge2i$ predecessors other than~$x$. Plant each group in its own neighbourhood, including~$f+t$ sites of~$R$ in the allocation of~$2f$ successors. Thus at least~$t$ vertices go to~$R$.
+
+Assume this fails. Call a site in~$A$ good if it has outdegree at least~$b-1$ and at least~$t$ successors in~$R$. Let~$g$ count good sites. Delete from~$O_Y$ the~$j$ terminals which are childless in~$Y$. Each other terminal has a separate child outside both reaches. Hence~$j\ge L_+-c_Y\ge P+1-i$, using~$L_-\le i+1$. The remaining order~$m$ is at most~$b-i-j\le b-P-1$. We claim
+\begin{equation}\label{eq:good}
+                        g\le2(b-P)-3\,.
+\end{equation}
+Otherwise we can plant the remaining tree on good sites by induction, or directly if~$m=1$. At the root at least~$r-m\ge2i$ predecessors are free. At least~$r-2f+1$ are in~$R$, since~$2f$ successors there would have allowed direct placement. This last number is at least~$i+t-j$, since~$r-2f+1=C+2i+2-u$ and~$j\ge P+1-i$. Thus we can plant the inward group with at least~$\max(0,t-j)$ of its sites in~$R$, by including that many plus~$i$ specified predecessors in the allocation whenever the deficit is positive. Here~$t-j\le i$ by the bound on~$j$.
+
+Restore deleted terminals on sites of~$R$ until at least~$t$ images are there. The parents are good, so restore the remaining terminals on arbitrary free successors, using that~$x$ is a predecessor of every parent. Each still missing component of order~$l$ sends its arc to a parent in~$O_Y$ and lies outside both reaches, so~$l\le c_Y\le b-P-1$. Its parent has at least~$r-b+l\ge2l$ free predecessors, excluding also~$x$. Restore these components by induction. This proves~\eqref{eq:good}.
+
+\subsection{Counting the arcs across the two neighbourhoods}
+Let~$E$ count the arcs from~$A$ to~$R$. Every vertex of~$R$ has indegree at least~$r$ and all but at most~$H$ have indegree at least~$N$. Subtracting the internal arcs gives
+\begin{equation*}
+          r(r+1)+2(r-H)(u+1)\le 2E\,.
+\end{equation*}
+Allow each site of~$A$ at most~$t$ wins against~$R$, and good sites a further~$b$ wins each. Any good site exceeding its allowance has outdegree at most~$2f-1$ by failure of the direct placement. Any other site exceeding its allowance has outdegree at most~$b-2$. Over~$l$ sites exceeding their allowances, the total excess is at most~$l(b-t)-\binom l2-l\le (b-t)^2/2$, subtracting the internal arcs. By~\eqref{eq:good},
+\begin{equation*}
+                     2E\le2zt+2(2b-2P-3)b+(b-t)^2\,.
+\end{equation*}
+
+Subtract this upper bound from the lower bound. Substitution of~$r=N-1-u$, $z=N+u$ and~$t=p-u$ gives
+\begin{align*}
+0\ge{}&C(4b+C-2p)+4b(P-p)-(b-p)^2+6b\\
+      &\quad+2u(N-b-H)+N-2H-3u-2\,.
+\end{align*}
+By~\eqref{eq:core}, $H\le N-b+C-3$ since~$M\ge b$. The right side is therefore at least
+\begin{equation*}
+ C(4b+C-2p-2u-3)+4b(P-p)-(b-p)^2+6b+3u+4\,.
+\end{equation*}
+Now~$b-P\le s\le C$, so~$(b-p)^2\le(b-p)(C+P-p)$. Also~$4b+C-2p-2u-3\ge b-p$, since~$u<p\le b-2$. The displayed expression is strictly positive. This contradiction completes the induction.\hfill$\square$
+
+\begin{thebibliography}{9}
+\bibitem{DH} F. Dross and F. Havet, \emph{On the unavoidability of oriented trees}, \href{https://arxiv.org/abs/1812.05167}{arXiv:1812.05167}, 2018.
+\bibitem{KMO} D. K\"uhn, R. Mycroft and D. Osthus, \emph{A proof of Sumner's universal tournament conjecture for large tournaments}, \href{https://arxiv.org/abs/1010.4430}{arXiv:1010.4430}, 2010.
+\bibitem{R} rafajero, \emph{Mixed vertices}, \href{https://github.com/rafajero/open-math-agents/tree/76468d686cc3d45bcb49901d90d380c4c4c163ca/research/sumner/R24312}{Sumner research notes, R24312}. The prefix argument in Section~\ref{sec:prefix} builds on this work.
+\end{thebibliography}
+\end{document}
